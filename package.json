@@ -4,7 +4,7 @@
   "description": "Conversor de moedas com cotações de referência do BCE, cache offline e tendência de 30 dias.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

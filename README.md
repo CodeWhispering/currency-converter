@@ -2,7 +2,7 @@
 
 # Câmbio — Conversor de Moedas
 
-[![Testes](https://github.com/NullVulp/currency-converter/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/currency-converter/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/currency-converter/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/currency-converter/actions/workflows/testes.yml)
 
 Conversor de moedas com **cotações reais de referência do Banco Central Europeu**, gráfico de tendência dos últimos 30 dias e **funcionamento offline** com a última cotação salva.
 
@@ -76,7 +76,7 @@ currency-converter/
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/currency-converter.git
+git clone https://github.com/CodeWhispering/currency-converter.git
 cd currency-converter
 npm install
 ```
