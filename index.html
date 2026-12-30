@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Conversor de moedas com cotações de referência do Banco Central Europeu e histórico de 30 dias." />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Câmbio — Conversor de Moedas</title>
+  </head>
+  <body>
+    <div class="page" id="app" data-state="loading">
+      <header class="masthead">
+        <div class="logo">câmbio<span>.</span></div>
+        <p class="masthead__tagline">Conversão com taxas de referência do Banco Central Europeu</p>
+      </header>
+
+      <div class="banner" id="banner" role="alert" hidden>
+        <p id="banner-text"></p>
+        <button type="button" class="banner__retry" id="retry">Tentar novamente</button>
+      </div>
+
+      <main class="layout">
+        <section class="card converter" aria-labelledby="converter-title">
+          <h1 class="visually-hidden" id="converter-title">Conversor de moedas</h1>
+
+          <label class="field">
+            <span class="field__label">Valor</span>
+            <input
+              class="field__amount"
+              id="amount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="100"
+              aria-describedby="amount-error"
+            />
+            <span class="field__error" id="amount-error" aria-live="polite"></span>
+          </label>
+
+          <div class="pair">
+            <label class="field">
+              <span class="field__label">De</span>
+              <select class="field__select" id="from" disabled></select>
+            </label>
+
+            <button type="button" class="swap" id="swap" aria-label="Inverter moedas" title="Inverter moedas">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <label class="field">
+              <span class="field__label">Para</span>
+              <select class="field__select" id="to" disabled></select>
+            </label>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <p class="result__from" id="result-from">&nbsp;</p>
+            <p class="result__value" id="result-value"><span class="skeleton skeleton--lg"></span></p>
+            <p class="result__rates" id="result-rates"><span class="skeleton"></span></p>
+          </div>
+
+          <footer class="meta">
+            <span id="rate-date">Carregando cotação…</span>
+            <span class="badge" id="cache-badge" hidden>Offline · última cotação salva</span>
+          </footer>
+
+          <div class="quick" aria-label="Pares rápidos">
+            <button type="button" class="chip" data-pair="USD-BRL">USD → BRL</button>
+            <button type="button" class="chip" data-pair="EUR-BRL">EUR → BRL</button>
+            <button type="button" class="chip" data-pair="GBP-BRL">GBP → BRL</button>
+            <button type="button" class="chip" data-pair="BRL-USD">BRL → USD</button>
+            <button type="button" class="chip" data-pair="USD-EUR">USD → EUR</button>
+          </div>
+        </section>
+
+        <section class="card trend" aria-labelledby="trend-title">
+          <header class="trend__header">
+            <div>
+              <h2 id="trend-title">Últimos 30 dias</h2>
+              <p class="trend__pair" id="trend-pair">—</p>
+            </div>
+            <span class="change" id="trend-change"></span>
+          </header>
+
+          <div class="chart" id="chart">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none" role="img" aria-labelledby="chart-desc" id="chart-svg">
+              <desc id="chart-desc">Gráfico da cotação nos últimos 30 dias</desc>
+              <defs>
+                <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path id="chart-area" fill="url(#fill)" />
+              <path id="chart-line" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+            </svg>
+            <p class="chart__message" id="chart-message">Carregando histórico…</p>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Mínima</dt><dd id="stat-min">—</dd></div>
+            <div><dt>Máxima</dt><dd id="stat-max">—</dd></div>
+            <div><dt>Período</dt><dd id="stat-range">—</dd></div>
+          </dl>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        Dados: <a href="https://frankfurter.dev" target="_blank" rel="noopener noreferrer">Frankfurter</a>,
+        com taxas de referência publicadas pelo BCE em dias úteis. Valores informativos, sem spread bancário.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
